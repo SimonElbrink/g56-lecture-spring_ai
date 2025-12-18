@@ -2,14 +2,13 @@ package se.lexicon.g56lecturespring_ai.controller;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Flux;
 import se.lexicon.g56lecturespring_ai.service.OpenAIService;
 
 import javax.validation.constraints.NotNull;
+
 @RestController
 @RequestMapping("/api/chat")
 public class OpenAIController {
@@ -55,8 +54,16 @@ public class OpenAIController {
                                  @Size(max = 200, message = "Question must not be over 200 characters!")
                                  String question) {
 
-        IO.println( "Question:" + question);
+        IO.println("Question:" + question);
         return openAIService.processSimpleChatQueryWithContext(question);
+    }
+
+
+    @PostMapping("/images/describe")
+    public String askToProcessImage(@RequestParam(required = true)
+                                    @NotNull(message = "File cannot be null")
+                                    MultipartFile file) {
+        return openAIService.processImage(file);
     }
 
 }
