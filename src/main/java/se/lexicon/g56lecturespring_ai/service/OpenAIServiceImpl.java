@@ -1,4 +1,4 @@
-package se.lexicon.g56lecturespring_ai;
+package se.lexicon.g56lecturespring_ai.service;
 
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.stereotype.Service;

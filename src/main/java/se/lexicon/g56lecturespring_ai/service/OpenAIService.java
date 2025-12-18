@@ -1,4 +1,4 @@
-package se.lexicon.g56lecturespring_ai;
+package se.lexicon.g56lecturespring_ai.service;
 
 public interface OpenAIService {
 
