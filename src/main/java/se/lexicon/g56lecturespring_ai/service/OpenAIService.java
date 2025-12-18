@@ -1,7 +1,13 @@
 package se.lexicon.g56lecturespring_ai.service;
 
+import reactor.core.publisher.Flux;
+
 public interface OpenAIService {
 
-    public String processSimpleChatQuery(String question);
+    String processSimpleChatQuery(final String question);
+
+    Flux<String> processSimpleChatQueryWithStream(String question);
+
+    String processSimpleChatQueryWithContext(final String question);
 
 }
