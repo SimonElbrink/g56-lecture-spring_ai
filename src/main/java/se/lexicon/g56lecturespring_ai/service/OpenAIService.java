@@ -14,4 +14,5 @@ public interface OpenAIService {
 
     String processImage(MultipartFile file);
 
+    String generateImageAndReturnUrl(String query);
 }

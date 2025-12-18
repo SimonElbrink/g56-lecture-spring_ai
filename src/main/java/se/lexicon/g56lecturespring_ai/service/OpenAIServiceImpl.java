@@ -8,19 +8,36 @@ import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.content.Media;
+import org.springframework.ai.image.ImageGeneration;
+import org.springframework.ai.image.ImageOptions;
+import org.springframework.ai.image.ImagePrompt;
+import org.springframework.ai.image.ImageResponse;
 import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.OpenAiImageModel;
+import org.springframework.ai.openai.OpenAiImageOptions;
 import org.springframework.stereotype.Service;
 import org.springframework.util.MimeTypeUtils;
 import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Flux;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 @Service
 public class OpenAIServiceImpl implements OpenAIService {
 
     private final OpenAiChatModel openAiChatModel;
 
-    public OpenAIServiceImpl(OpenAiChatModel openAiChatModel) {
+    private final OpenAiImageModel openAiImageModel;
+
+    public OpenAIServiceImpl(OpenAiChatModel openAiChatModel, OpenAiImageModel openAiImageModel) {
         this.openAiChatModel = openAiChatModel;
+        this.openAiImageModel = openAiImageModel;
     }
 
     @Override
@@ -129,4 +146,49 @@ public class OpenAIServiceImpl implements OpenAIService {
 
         return result != null ? result.getOutput().getText() : "No description generated";
     }
+
+    @Override
+    public String generateImageAndReturnUrl(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            throw new IllegalArgumentException("Query cannot be null or empty");
+        }
+
+        System.out.println("query = " + query);
+
+        String systemInstructionTemplate = String.format("""
+                Create a highly detailed, professional image following these specifications:
+                Subject: %s
+                Technical Guidelines:
+                - Avoid text or writing in the image
+                - Ensure family-friendly content
+                - Focus on clear, sharp details
+                - Use balanced color composition
+                """, query);
+
+        ImageOptions imageOptions = OpenAiImageOptions.builder()
+                .model("dall-e-3")
+                .quality("hd")
+                .N(1)
+                .responseFormat("url")
+                .build();
+
+        ImagePrompt imagePrompt = new ImagePrompt(systemInstructionTemplate, imageOptions);
+        ImageResponse imageResponse = openAiImageModel.call(imagePrompt);
+        List<ImageGeneration> images = imageResponse.getResults();
+        ImageGeneration firstImage = images.get(0);
+
+        String strURL = firstImage.getOutput().getUrl();
+
+
+
+        //Not recommended in production!
+        try (InputStream in = URI.create(strURL).toURL().openStream()) {
+            Files.copy(in, Paths.get("generated_image_" + System.currentTimeMillis() + ".png"), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return strURL;
+    }
+
 }
