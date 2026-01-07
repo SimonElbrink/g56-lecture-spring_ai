@@ -42,14 +42,20 @@ GET http://localhost:8080/api/chat/message/chat-memory?conversationId={{conversa
 GET http://localhost:8080/api/chat/message/new-chat-memory?conversationId=12345&question=Hi What can you assist with?
 
 
-
+### Chatclinet with tools.
+GET http://localhost:8080/api/chat/message/new-chat-memory?conversationId=12345&question=Hi What tools do you have available?
 
 ###
 
 < {%
     request.variables.set("conversationId", "12345")
     // request.variables.set("question", "Hi, My name is Jeff!")
-    request.variables.set("question", "Hi What is my name?")
+    //  request.variables.set("question", "Yes Add it!")
+    //  request.variables.set("question", "what names exists?")
+    //  request.variables.set("question", `What names contains "m" character`)
+    //   request.variables.set("question", `Does the name "Test" exist?`)
+    //   request.variables.set("question", `add it.`)
+    request.variables.set("question", "what names exists?")
 
 %}
 
