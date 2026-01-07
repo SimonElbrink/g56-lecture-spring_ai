@@ -35,3 +35,22 @@ GET http://localhost:8080/api/chat/message/chat-memory?conversationId=12345&ques
 %}
 
 GET http://localhost:8080/api/chat/message/chat-memory?conversationId={{conversationId}}&question={{question}}
+
+
+
+### new with Chat Client
+GET http://localhost:8080/api/chat/message/new-chat-memory?conversationId=12345&question=Hi What can you assist with?
+
+
+
+
+###
+
+< {%
+    request.variables.set("conversationId", "12345")
+    // request.variables.set("question", "Hi, My name is Jeff!")
+    request.variables.set("question", "Hi What is my name?")
+
+%}
+
+GET http://localhost:8080/api/chat/message/new-chat-memory?conversationId={{conversationId}}&question={{question}}
