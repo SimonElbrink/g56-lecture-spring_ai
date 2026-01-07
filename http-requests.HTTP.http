@@ -1,3 +1,37 @@
 ###
 GET http://localhost:8080/api/chat/message?question=Hi what can you assist with?
 
+
+### remember?
+GET http://localhost:8080/api/chat/message?question=Hi my name is Simon
+
+### remember?
+GET http://localhost:8080/api/chat/message?question=What is my name?
+
+
+
+### remember!
+GET http://localhost:8080/api/chat/message/chat-memory?conversationId=1000&question=Hi my name is Simon!
+
+### remember! - out my name
+GET http://localhost:8080/api/chat/message/chat-memory?conversationId=1000&question=What is my name?
+
+
+
+###
+GET http://localhost:8080/api/chat/message/chat-memory?conversationId=12345&question=What was my first query?
+
+
+### Request with Loop variables from request
+< {%
+    request.variables.set("conversationId", "12345")
+    request.variables.set("question", [ // test data
+        "Hi, My Name is Simon.",
+        "What's your name?",
+        "Tell me a joke.",
+        "What is AI?",
+        "Summarize that"
+    ])
+%}
+
+GET http://localhost:8080/api/chat/message/chat-memory?conversationId={{conversationId}}&question={{question}}

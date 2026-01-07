@@ -38,4 +38,21 @@ public class OpenAIController {
     }
 
 
+    @GetMapping("message/chat-memory")
+    public String chatMemory(@RequestParam(required = true)
+                             @NotNull(message = "Question cannot be empty!")
+                             @NotBlank(message = "Question cannot be blank!")
+                             @Size(max = 200, message = "Question must not be over 200 characters!")
+                             String question,
+                             @RequestParam(required = true)
+                             @NotNull(message = "ConversationId cannot be empty!")
+                             @NotBlank(message = "ConversationId cannot be blank!")
+                             @Size(max = 200, message = "ConversationId must not be over 38 characters!")
+                             String conversationId) {
+
+
+        return openAIService.chatMemory(question, conversationId);
+    }
+
+
 }
