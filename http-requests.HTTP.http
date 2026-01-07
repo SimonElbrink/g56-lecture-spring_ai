@@ -1,0 +1,3 @@
+###
+GET http://localhost:8080/api/chat/message?question=Hi what can you assist with?
+
